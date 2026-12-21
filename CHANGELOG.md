@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.5 — 2026-12-21
+
+- 修复在中文 Windows 环境下执行含中文的 UTF-8 脚本时，虽然服务端执行结果正常，但 CMD 控制台显示和同名 `.log` 日志均出现乱码的问题（原因：`PGCLIENTENCODING=UTF8` 使 `psql.exe` 输出 UTF-8 字节流，而 Windows PowerShell 5.1 默认按系统代码页 GBK/CP936 解码外部命令输出，导致字符串在写入控制台和 UTF-8 日志前已损坏）。
+- 在 PowerShell 主程序启动时将 `$OutputEncoding`、`[Console]::InputEncoding` 和 `[Console]::OutputEncoding` 设为无 BOM 的 UTF-8（对无控制台句柄的重定向场景做容错）。
+- 在连接预检 `Invoke-ConnectionPrecheck` 中为 `psql` 子进程显式设置 `StandardOutputEncoding` 和 `StandardErrorEncoding` 为无 BOM 的 UTF-8。
+
 ## 5.4 — 2026-11-24
 
 - 将 Windows 启动器与 PowerShell 主程序合并为 `PSQL-Script-Runner-v5.4.cmd`，连接配置仍在文件顶部。

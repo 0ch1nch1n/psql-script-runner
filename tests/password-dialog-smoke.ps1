@@ -1,8 +1,8 @@
 # Interactive Windows smoke check. Never connects to a database or runs SQL.
 $ErrorActionPreference = 'Stop'
-$script:RunnerVersion = '5.4'
+$script:RunnerVersion = '5.5'
 $script:DiagnosticWriter = $null
-$runner = Join-Path (Split-Path -Parent $PSScriptRoot) 'PSQL-Script-Runner-v5.4.cmd'
+$runner = Join-Path (Split-Path -Parent $PSScriptRoot) 'PSQL-Script-Runner-v5.5.cmd'
 $source = & (Join-Path $PSScriptRoot 'read-runner-source.ps1') -Path $runner
 $tokens = $null
 $errors = $null

@@ -1,11 +1,11 @@
-# PSQL Script Runner v5.4
+# PSQL Script Runner v5.5
 
 在 Windows 上按顺序执行多个 PostgreSQL SQL 脚本。
 
 ## 使用方法
 
 1. 准备 Windows PowerShell 5.1 和 PostgreSQL 的 `psql.exe`。也可使用 pgAdmin 附带的 `psql.exe`。
-2. [下载 `PSQL-Script-Runner-v5.4.cmd`](https://github.com/0ch1nch1n/psql-script-runner/releases/download/v5.4/PSQL-Script-Runner-v5.4.cmd)。它是可以直接双击的单文件启动器。
+2. [下载 `PSQL-Script-Runner-v5.5.cmd`](https://github.com/0ch1nch1n/psql-script-runner/releases/download/v5.5/PSQL-Script-Runner-v5.5.cmd)。它是可以直接双击的单文件启动器。
 3. 编辑 CMD 顶部的 `PG_PSQL_EXE`、`PG_HOST`、`PG_PORT`、`PG_DATABASE` 和 `PG_USERNAME`。保留 `PG_PASSWORD` 为空，运行时在弹窗中输入密码。
 4. 双击 CMD，先选备份 SQL，再选客户 SQL 并调整顺序。连接预检通过后，核对目标库、执行顺序和编码结果，再点 **Yes**。
 
@@ -24,6 +24,7 @@
 
 | 版本 | 主要变更 |
 | --- | --- |
+| [v5.5](https://github.com/0ch1nch1n/psql-script-runner/releases/tag/v5.5) | 将 PowerShell 控制台及预检子进程编码设为 UTF-8，修复执行含中文 UTF-8 脚本时窗口与日志乱码的问题。 |
 | [v5.4](https://github.com/0ch1nch1n/psql-script-runner/releases/tag/v5.4) | 将 CMD 和 PowerShell 合并为一个带版本号的 CMD 文件。 |
 | [v5.3](https://github.com/0ch1nch1n/psql-script-runner/releases/tag/v5.3) | 设置 `psql` 客户端编码为 UTF-8，增加执行前逐文件检查。 |
 | v5.2 | 改用 WinForms 密码窗口，增加本地启动阶段日志。 |

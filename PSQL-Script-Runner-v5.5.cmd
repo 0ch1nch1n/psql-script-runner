@@ -1,6 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
-title PSQL Script Runner v5.4
+title PSQL Script Runner v5.5
 
 rem ================= PostgreSQL settings =================
 set "PG_PSQL_EXE=C:\Program Files\PostgreSQL\16\bin\psql.exe"
@@ -41,7 +41,15 @@ exit /b %PG_RUNNER_RC%
 
 $ErrorActionPreference = 'Stop'
 
-$script:RunnerVersion = '5.4'
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = $utf8NoBom
+try {
+    [Console]::InputEncoding = $utf8NoBom
+    [Console]::OutputEncoding = $utf8NoBom
+}
+catch { }
+
+$script:RunnerVersion = '5.5'
 $script:DiagnosticWriter = $null
 $script:DiagnosticPath = $null
 
@@ -470,6 +478,8 @@ function Invoke-ConnectionPrecheck {
     $startInfo.RedirectStandardInput = $true
     $startInfo.RedirectStandardOutput = $true
     $startInfo.RedirectStandardError = $true
+    $startInfo.StandardOutputEncoding = [System.Text.UTF8Encoding]::new($false)
+    $startInfo.StandardErrorEncoding = [System.Text.UTF8Encoding]::new($false)
     $startInfo.EnvironmentVariables['PGCONNECT_TIMEOUT'] = '10'
     # Prevent an unexpected inherited pager from delaying this one-row query.
     $startInfo.EnvironmentVariables['PSQL_PAGER'] = ''

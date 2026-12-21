@@ -37,7 +37,7 @@ def main():
     if pwsh is None:
         parser.error('PowerShell was not found; specify --pwsh /path/to/pwsh.')
     root = Path(__file__).resolve().parent.parent
-    runner = root / 'PSQL-Script-Runner-v5.4.cmd'
+    runner = root / 'PSQL-Script-Runner-v5.5.cmd'
     with tempfile.TemporaryDirectory(prefix='psql-precheck-') as scratch:
         temp = Path(scratch)
         check_embedded_loader(pwsh, runner, temp)

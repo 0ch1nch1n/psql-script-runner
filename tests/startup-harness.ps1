@@ -26,7 +26,7 @@ namespace System.Windows.Forms {
     }
 }
 '@
-$script:RunnerVersion = '5.4'
+$script:RunnerVersion = '5.5'
 $script:DiagnosticWriter = $null
 $script:RunReportWriter = $null
 $script:RunReportFinalized = $false
